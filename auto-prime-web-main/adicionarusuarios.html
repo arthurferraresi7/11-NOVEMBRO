@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Usuário</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/adicionarusuario.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+</head>
+
+<body>
+    <header>
+        <a href="home.html"><img src="assets/img/Ariel (1) 4.png" alt=""></a>
+
+        <div class="container">
+            <search class="pesquisa">
+                <input class="barra-pesquisar" type="text" placeholder="Pesquisar na AutoPrime">
+                <button class="botao-pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </search>
+
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="">
+    </section>
+
+    <section class="main">
+        <h1>Adicionar Usuário</h1>
+        <div class="cards-container">
+
+            <div class="usuario">
+
+                <div class="icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="info">
+                    <p>usuario@gmail.com</p>
+                    <h2 class="criado-em">Criado em: 22/09/2025</h2>
+                </div>
+
+            </div>
+
+            <div class="informacoes">
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-user"></i>
+                        <p>Usuários</p>
+                    </div>
+                    <div class="info-segmento-usuarios">
+                        <p class="numero-info">500</p>
+                        <a class="gerenciar" href="usuarios.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Vendas</p>
+                    </div>
+                    <div class="info-segmento-vendas">
+                        <p class="numero-info">400.000</p>
+                        <a class="gerenciar" href="vendas.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="info-segmento-produtos">
+                        <p class="numero-info">50.000</p>
+                        <a class="gerenciar" href="produtos.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <p>Cashback</p>
+                    </div>
+                    <div class="info-segmento-cashback">
+                        <p class="numero-info">R$600,00</p>
+                        <a class="gerenciar" href="cashback.html">Gerenciar</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="botoes">
+
+            <a href="usuarios.html" class="botao-gerenciar"><i class="fa-solid fa-user"></i>Gerenciar Usuários</a>
+
+            <a href="vendas.html" class="botao-gerenciar"><i class="fa-solid fa-cart-shopping"></i>Gerenciar Vendas</a>
+
+            <a href="produtos.html" class="botao-gerenciar"><i class="fa-solid fa-bag-shopping"></i>Gerenciar
+                Produtos</a>
+
+            <a href="cashback.html" class="botao-gerenciar"><i class="fa-solid fa-dollar-sign"></i>Gerenciar
+                Cashback</a>
+
+        </div>
+
+        <div class="container-edicao">
+
+            <div class="usuario-pt1">
+
+                <div class="separacao-usuario">
+
+                    <div class="usuario-pt2">
+
+                        <div class="foto">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <p>usuario@gmail.com</p>
+                        <h2 class="criado-em">Criado em: 22/09/2025</h2>
+
+                    </div>
+
+                    <div class="infos">
+                        <div class="status">Ativo</div>
+                        <div class="status-reverso">Inativo</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="container-formulario">
+
+                <form id="formUsuario" action="">
+
+                    <div class="div-container">
+
+                        <div class="div-nome">
+                            <div class="nome-e-dado">
+                                <label class="label-coisa">Nome:</label>
+                            </div>
+                            <input class="input-form" name="nome" id="nome" type="text" required />
+                        </div>
+
+                        <div class="container-chefe">
+
+                            <div class="div-container-1">
+
+                                <div class="div-senha">
+                                    <label class="label-coisa-senha">Senha:</label>
+                                    <input class="input-form" name="senha" id="senha" type="password" />
+                                </div>
+
+                                <div class="div-cargo">
+
+                                    <div class="div-cargo">
+                                        <div class="nome-e-dado">
+                                            <label class="label-coisa">Cargo:</label>
+                                        </div>
+                                        <select class="input-form" id="cargo" name="cargo">
+                                            <option value="cliente">Cliente</option>
+                                            <option value="vendedor">Vendedor</option>
+                                            <option value="adm">ADM</option>
+                                        </select>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="div-container-2">
+
+                                <div class="div-email">
+                                    <div class="nome-e-dado">
+                                        <label class="label-coisa">Email:</label>
+                                    </div>
+                                    <input class="input-form" id="email" name="email" type="email" required>
+                                </div>
+
+                                <div class="div-status">
+                                    <div class="nome-e-dado">
+                                        <label class="label-coisa">Status:</label>
+                                    </div>
+                                    <select class="input-form" name="selectstatus" id="status">
+                                        <option value="ativo">Ativo</option>
+                                        <option value="inativo">Inativo</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn-enviar">Cadastrar</button>
+
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+</body>
+<script>
+    (function () {
+        const form = document.getElementById('formUsuario');
+        const nomeEl = document.getElementById('nome');
+        const emailEl = document.getElementById('email');
+        const cargoEl = document.getElementById('cargo');
+        const senhaEl = document.getElementById('senha');
+        const statusEl = document.getElementById('status');
+
+        const BASE = 'http://10.92.3.118:5000';
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const nome = nomeEl.value.trim();
+            const email = emailEl.value.trim();
+            const cargo = cargoEl.value.trim();
+            const senha = senhaEl.value;
+            const status = statusEl ? statusEl.value : null;
+
+            if (!nome || !email || !senha) {
+                Swal.fire('Erro', 'Preencha nome, email e senha.', 'warning');
+                return;
+            }
+
+            const url = `${BASE}/cadastro`;
+            const method = 'POST';
+
+            const bodyObj = { nome, email, cargo, senha };
+
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            try {
+                const res = await fetch(url, {
+                    method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bodyObj),
+                });
+
+                const json = await res.json().catch(() => ({}));
+
+                if (res.ok) {
+
+                    Swal.fire({
+                        title: 'Sucesso!',
+                        text: json.mensagem || 'Operação concluída.',
+                        icon: 'success'
+                    });
+
+                } else {
+
+                    const msg = json.error || json.mensagem || `Erro ${res.status}`;
+                    Swal.fire('Erro', msg, 'error');
+                }
+            } catch (err) {
+                console.error('Fetch error:', err);
+                Swal.fire('Erro', 'Não foi possível conectar ao servidor.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Salvar';
+            }
+        });
+
+    })();
+</script>
+
+
+</html>

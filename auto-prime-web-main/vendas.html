@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Vendas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/vendas.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <a href="home.html"><img src="assets/img/Ariel (1) 4.png" alt="Logo AutoPrime"></a>
+
+        <div class="container">
+            <div class="pesquisa">
+                <input class="barra-pesquisar" type="text" placeholder="Pesquisar na AutoPrime">
+                <button class="botao-pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="Banner Promoção">
+    </section>
+
+    <section class="main">
+        <h1>Gerenciar Vendas</h1>
+        <div class="cards-container">
+            <div class="usuario">
+                <div class="icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="info">
+                    <p>usuario@gmail.com</p>
+                    <h2 class="criado-em">Criado em: 22/09/2025</h2>
+                </div>
+            </div>
+
+            <div class="informacoes">
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-user"></i>
+                        <p>Usuários</p>
+                    </div>
+                    <div class="info-segmento-usuarios">
+                        <p class="numero-info">500</p>
+                        <a class="gerenciar" href="usuarios.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Vendas</p>
+                    </div>
+                    <div class="info-segmento-vendas">
+                        <p class="numero-info">400.000</p>
+                        <a class="gerenciar" href="vendas.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="info-segmento-produtos">
+                        <p class="numero-info">50.000</p>
+                        <a class="gerenciar" href="produtos.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <p>Cashback</p>
+                    </div>
+                    <div class="info-segmento-cashback">
+                        <p class="numero-info">R$600,00</p>
+                        <a class="gerenciar" href="cashback.html">Gerenciar</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="botoes">
+            <a href="usuarios.html" class="botao-gerenciar"><i class="fa-solid fa-user"></i>Gerenciar Usuários</a>
+            <a href="vendas.html" class="botao-gerenciar"><i class="fa-solid fa-cart-shopping"></i>Gerenciar Vendas</a>
+            <a href="produtos.html" class="botao-gerenciar"><i class="fa-solid fa-bag-shopping"></i>Gerenciar
+                Produtos</a>
+            <a href="cashback.html" class="botao-gerenciar"><i class="fa-solid fa-dollar-sign"></i>Gerenciar
+                Cashback</a>
+        </div>
+
+        <h2 class="titulo">Total vendido</h2>
+        <div class="informacoes-vendas">
+            <div class="div-azul">
+                <h2 class="info-capital">Capital arrecadado</h2>
+                <h2 class="capital">R$: 500.000,00</h2>
+            </div>
+
+            <div class="div-verde">
+                <h2 class="info-qtd">Vendas efetuadas</h2>
+                <h2 class="qtd">400.000</h2>
+            </div>
+        </div>
+
+        <div class="graficos-container">
+            <div class="grafico-pizza">
+                <h3 class="titulo-pizza">Marcas mais vendidas</h3>
+                <canvas id="Pizza"></canvas>
+            </div>
+
+            <div class="grafico-coluna">
+                <h3 class="titulo-coluna">Vendas mensais</h3>
+                <canvas id="Coluna"></canvas>
+            </div>
+        </div>
+
+        <div class="vendedores">
+            <h3 class="maiores-compradores">Maiores compradores</h3>
+            <!-- lista preenchida dinamicamente -->
+        </div>
+    </section>
+
+    <script>
+        async function carregarVendas() {
+            try {
+                // ---- VENDAS GERAIS ----
+                const response = await fetch("http://10.92.3.118:5000/vendas");
+                const vendas = await response.json();
+
+                const totalVendas = vendas.length;
+                const valorTotal = vendas.reduce((acc, venda) => acc + Number(venda.valor_total), 0);
+
+                document.querySelector(".div-verde .qtd").textContent = totalVendas;
+                document.querySelector(".div-azul .capital").textContent =
+                    `R$ ${valorTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+                // ---- MAIORES COMPRADORES ----
+                const container = document.querySelector(".vendedores");
+                container.innerHTML = `<h3 class="maiores-compradores">Maiores compradores</h3>`;
+                const vendasPorCliente = {};
+
+                vendas.forEach(v => {
+                    if (!vendasPorCliente[v.email_cliente]) vendasPorCliente[v.email_cliente] = 0;
+                    vendasPorCliente[v.email_cliente] += Number(v.valor_total);
+                });
+
+                const maiores = Object.entries(vendasPorCliente)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 5);
+
+                maiores.forEach(([email, total]) => {
+                    const linha = document.createElement("div");
+                    linha.classList.add("vendedor-linha");
+                    linha.innerHTML = `
+            <div class="vendedor-detalhes">
+              <div class="icone"><i class="fa-solid fa-user"></i></div>
+              <div class="separacao-nome-info">
+                <div class="nome"><p>${email}</p></div>
+                <div class="info-vendedor">
+                  <p class="criado-em"><span class="negrito">Total: </span>R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</p>
+                </div>
+              </div>
+            </div>
+          `;
+                    container.appendChild(linha);
+                });
+
+                // ---- MARCAS MAIS VENDIDAS (DOUGHNUT) ----
+                const marcasResponse = await fetch("http://10.92.3.118:5000/marcas_mais_vendidas");
+                const dadosMarcas = await marcasResponse.json();
+                const marcas = dadosMarcas.marcas;
+
+                const nomesMarcas = marcas.map(m => m.marca);
+                const numerosVendas = marcas.map(m => m.numero_de_vendas);
+
+                const ptx = document.getElementById('Pizza').getContext('2d');
+                new Chart(ptx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: nomesMarcas,
+                        datasets: [{
+                            label: 'Marcas mais vendidas',
+                            data: numerosVendas,
+                            backgroundColor: [
+                                '#0073E6', '#1AAC5F', '#7D3AC1', '#F2C200', '#E90039', '#E96500',
+                                '#00E9E9', '#E9008C', '#7800E9', '#00E913', '#0090E9', '#E100E9',
+                                '#E9A300', '#C2E900', '#00E994', '#2F00E9'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        plugins: {
+                            datalabels: {
+                                color: '#fff',
+                                font: { weight: 'bold', size: 15, family: "Poppins, sans-serif" },
+                                formatter: (value, ctx) => {
+                                    let total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                    return ((value / total) * 100).toFixed(0) + "%";
+                                }
+                            }
+                        }
+                    },
+                    plugins: [ChartDataLabels]
+                });
+
+                // ---- VENDAS POR MÊS (BARRAS) ----
+                const mesesResponse = await fetch("http://10.92.3.118:5000/vendas_por_mes");
+                const dadosMeses = await mesesResponse.json();
+                const vendasMeses = dadosMeses.vendas_por_mes || [];
+
+                const labelsMeses = vendasMeses.map(v => v.mes);
+                const valoresMeses = vendasMeses.map(v => v.total_vendas);
+
+                const ctx = document.getElementById('Coluna');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labelsMeses,
+                        datasets: [{
+                            label: 'Nº de vendas',
+                            data: valoresMeses,
+                            borderWidth: 1,
+                            backgroundColor: '#008CFF'
+                        }]
+                    },
+                    options: {
+                        scales: { y: { beginAtZero: true } }
+                    }
+                });
+
+            } catch (error) {
+                console.error("Erro ao carregar vendas:", error);
+            }
+        }
+
+        window.onload = carregarVendas;
+    </script>
+</body>
+
+</html>

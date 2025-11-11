@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Cashback</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/cashback.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+        <a href="home.html"><img src="assets/img/Ariel (1) 4.png" alt=""></a>
+
+        <div class="container">
+            <search class="pesquisa">
+                <input class="barra-pesquisar" type="text" placeholder="Pesquisar na AutoPrime">
+                <button class="botao-pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </search>
+
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="">
+    </section>
+
+    <section class="main">
+        <h1>Gerenciar Cashback</h1>
+        <div class="cards-container">
+
+            <div class="usuario">
+
+                <div class="icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="info">
+                    <p>usuario@gmail.com</p>
+                    <h2 class="criado-em">Criado em: 22/09/2025</h2>
+                </div>
+
+            </div>
+
+            <div class="informacoes">
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-user"></i>
+                        <p>Usuários</p>
+                    </div>
+                    <div class="info-segmento-usuarios">
+                        <p class="numero-info">500</p>
+                        <a class="gerenciar" href="usuarios.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Vendas</p>
+                    </div>
+                    <div class="info-segmento-vendas">
+                        <p class="numero-info">400.000</p>
+                        <a class="gerenciar" href="vendas.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="info-segmento-produtos">
+                        <p class="numero-info">50.000</p>
+                        <a class="gerenciar" href="produtos.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <p>Cashback</p>
+                    </div>
+                    <div class="info-segmento-cashback">
+                        <p class="numero-info">R$600,00</p>
+                        <a class="gerenciar" href="cashback.html">Gerenciar</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="botoes">
+
+            <a href="usuarios.html" class="botao-gerenciar"><i class="fa-solid fa-user"></i>Gerenciar Usuários</a>
+
+            <a href="vendas.html" class="botao-gerenciar"><i class="fa-solid fa-cart-shopping"></i>Gerenciar Vendas</a>
+
+            <a href="produtos.html" class="botao-gerenciar"><i class="fa-solid fa-bag-shopping"></i>Gerenciar
+                Produtos</a>
+
+            <a href="cashback.html" class="botao-gerenciar"><i class="fa-solid fa-dollar-sign"></i>Gerenciar
+                Cashback</a>
+
+        </div>
+
+        <div class="div-azul">
+            <h2 class="titulo">Total acumulado</h2>
+            <h2 class="capital">R$: 5000,00</h2>
+        </div>
+
+        <div class="graficos-container">
+
+            <div class="grafico-pizza">
+                <h3 class="titulo-pizza">Total de cashback acumulado pelos vendedores</h3>
+
+                <canvas id="Pizza"></canvas>
+            </div>
+
+            <div class="grafico-coluna">
+                <h3 class="titulo-coluna">Total de cashback acumulado mensalmente</h3>
+
+                <canvas id="Coluna"></canvas>
+            </div>
+
+        </div>
+
+        <div class="vendedores">
+
+            <div class="vendedor-linha">
+
+                <div class="vendedor-detalhes">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>usuario@gmail.com</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$: 500,00</p>
+
+                            <p class="criado-em"><span class="negrito">Criado em: </span>__/__/__</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="vendedor-linha">
+
+                <div class="vendedor-detalhes">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>usuario@gmail.com</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$: 500,00</p>
+
+                            <p class="criado-em"><span class="negrito">Criado em: </span>__/__/__</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="vendedor-linha">
+
+                <div class="vendedor-detalhes">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>usuario@gmail.com</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$: 500,00</p>
+
+                            <p class="criado-em"><span class="negrito">Criado em: </span>__/__/__</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="vendedor-linha">
+
+                <div class="vendedor-detalhes">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>usuario@gmail.com</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$: 500,00</p>
+
+                            <p class="criado-em"><span class="negrito">Criado em: </span>__/__/__</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="vendedor-linha">
+
+                <div class="vendedor-detalhes">
+
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>usuario@gmail.com</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$: 500,00</p>
+
+                            <p class="criado-em"><span class="negrito">Criado em: </span>__/__/__</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</body>
+
+<script>
+    async function carregarCashbacks() {
+        try {
+            const response = await fetch("http://10.92.3.118:5000/cashbacks", {
+                method: "GET",
+                headers: { "Content-Type": "application/json" },
+                redirect: "follow"
+            });
+            const cashbacks = await response.json();
+
+            const totalCashback = cashbacks.reduce((acc, c) => acc + Number(c.valor_cashback), 0);
+            document.querySelector(".div-azul .capital").textContent = `R$ ${totalCashback.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+
+            const container = document.querySelector(".vendedores");
+            const linhasExistentes = container.querySelectorAll(".vendedor-linha");
+            linhasExistentes.forEach(v => v.remove());
+
+            const cashbackPorCliente = {};
+            cashbacks.forEach(c => {
+                if (!cashbackPorCliente[c.id_cliente]) cashbackPorCliente[c.id_cliente] = 0;
+                cashbackPorCliente[c.id_cliente] += Number(c.valor_cashback);
+            });
+
+            const maiores = Object.entries(cashbackPorCliente)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 5);
+
+            maiores.forEach(([cliente, total]) => {
+                const linha = document.createElement("div");
+                linha.classList.add("vendedor-linha");
+                linha.innerHTML = `
+                <div class="vendedor-detalhes">
+                    <div class="icone">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div class="separacao-nome-info">
+                        <div class="nome">
+                            <p>${cliente}</p>
+                        </div>
+                        <div class="info-vendedor">
+                            <p class="criado-em"><span class="negrito">Total: </span>R$ ${total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+                            <p class="criado-em"><span class="negrito">Criado em: </span>--/--/----</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+                container.appendChild(linha);
+            });
+
+            const ctx = document.getElementById('Coluna');
+            const cashbacksPorMes = [0, 0, 0, 0, 0, 0];
+            cashbacks.forEach(c => {
+                const mes = new Date(c.data_geracao).getMonth();
+                if (mes < 6) cashbacksPorMes[mes] += Number(c.valor_cashback);
+            });
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'],
+                    datasets: [{
+                        label: 'Cashback acumulado',
+                        data: cashbacksPorMes,
+                        borderWidth: 1,
+                        backgroundColor: ['#008CFF']
+                    }]
+                },
+                options: { scales: { y: { beginAtZero: true } } }
+            });
+
+            const ptx = document.getElementById('Pizza').getContext('2d');
+            new Chart(ptx, {
+                type: 'doughnut',
+                data: {
+                    labels: maiores.map(m => m[0]),
+                    datasets: [{
+                        label: 'Top clientes',
+                        data: maiores.map(m => m[1]),
+                        backgroundColor: ['#0073E6', '#1AAC5F', '#7D3AC1', '#F2C200', '#E90039'],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    plugins: {
+                        datalabels: {
+                            color: '#fff',
+                            font: { weight: 'bold', size: 20, family: "Poppins, sans-serif" },
+                            formatter: (value, ctx) => {
+                                let total = ctx.chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+                                return ((value / total) * 100).toFixed(0) + "%";
+                            }
+                        }
+                    }
+                },
+                plugins: [ChartDataLabels]
+            });
+
+        } catch (error) {
+            console.error("Erro ao carregar cashbacks:", error);
+        }
+    }
+
+    window.onload = carregarCashbacks;
+</script>
+
+
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Produto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/adicionarprodutoadm.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header>
+
+        <a href="home.html"><img src="assets/img/Ariel (1) 4.png" alt=""></a>
+
+        <div class="container">
+            <search class="pesquisa">
+                <input class="barra-pesquisar" type="text" placeholder="Pesquisar na AutoPrime">
+                <button class="botao-pesquisar"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </search>
+
+            <i class="fa-solid fa-circle-user"></i>
+        </div>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="">
+    </section>
+
+    <section class="main">
+        <h1>Adicionar Produto</h1>
+        <div class="cards-container">
+
+            <div class="usuario">
+
+                <div class="icone">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="info">
+                    <p>usuario@gmail.com</p>
+                    <h2 class="criado-em">Criado em: 22/09/2025</h2>
+                </div>
+
+            </div>
+
+            <div class="informacoes">
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-user"></i>
+                        <p>Usuários</p>
+                    </div>
+                    <div class="info-segmento-usuarios">
+                        <p class="numero-info">500</p>
+                        <a class="gerenciar" href="usuarios.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <p>Vendas</p>
+                    </div>
+                    <div class="info-segmento-vendas">
+                        <p class="numero-info">400.000</p>
+                        <a class="gerenciar" href="vendas.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <p>Produtos</p>
+                    </div>
+                    <div class="info-segmento-produtos">
+                        <p class="numero-info">50.000</p>
+                        <a class="gerenciar" href="produtos.html">Gerenciar</a>
+                    </div>
+                </div>
+
+                <div class="usuarios">
+
+                    <div class="info-titulo">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                        <p>Cashback</p>
+                    </div>
+                    <div class="info-segmento-cashback">
+                        <p class="numero-info">R$600,00</p>
+                        <a class="gerenciar" href="cashback.html">Gerenciar</a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="botoes">
+
+            <a href="usuarios.html" class="botao-gerenciar"><i class="fa-solid fa-user"></i>Gerenciar Usuários</a>
+
+            <a href="vendas.html" class="botao-gerenciar"><i class="fa-solid fa-cart-shopping"></i>Gerenciar Vendas</a>
+
+            <a href="produtos.html" class="botao-gerenciar"><i class="fa-solid fa-bag-shopping"></i>Gerenciar
+                Produtos</a>
+
+            <a href="cashback.html" class="botao-gerenciar"><i class="fa-solid fa-dollar-sign"></i>Gerenciar
+                Cashback</a>
+        </div>
+
+        <div class="container-edicao">
+
+            <div class="container-formulario">
+
+                <form class="container-login" id="formEdicaoProduto">
+
+                    <div class="div-container">
+
+                        <div class="div-container-1">
+
+                            <div class="div-input">
+
+                                <div class="div-nome">
+
+                                    <div class="nome-e-dado"></div>
+
+                                    <label class="label-coisa" for="nome">Nome do produto:</label>
+
+                                    <input placeholder="Ponteira..." class="input-form" name="nome" type="text"
+                                        required />
+
+                                </div>
+
+                            </div>
+                            <div class="div-input">
+
+                                <div class="div-acabamento">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="acabamento">Acabamento:</label>
+
+                                    </div>
+
+                                    <select class="select-acabamento" name="acabamento">
+                                        <option value="Inox-Polido">Inox Polido</option>
+                                        <option value="Black-Piano">Black Piano</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="div-input">
+
+                                <div class="div-marca">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="marca">Marca:</label>
+
+                                    </div>
+
+                                    <select class="select-marca" name="marca">
+                                        <option value="bmw">BMW</option>
+                                        <option value="byd">BYD</option>
+                                        <option value="chevrolet">Chevrolet</option>
+                                        <option value="citroen">Citroen</option>
+                                        <option value="fiat">FIAT</option>
+                                        <option value="ford">Ford</option>
+                                        <option value="honda">Honda</option>
+                                        <option value="hyundai">Hyundai</option>
+                                        <option value="jeep">Jeep</option>
+                                        <option value="kia">KIA</option>
+                                        <option value="mini">MINI</option>
+                                        <option value="nissan">Nissan</option>
+                                        <option value="peugeot">Peugeot</option>
+                                        <option value="dodge">Dodge Ram</option>
+                                        <option value="toyota">Toyota</option>
+                                        <option value="volkswagen">Volkswagen</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="div-input">
+
+                                <div class="div-descricao">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="descricao">Descrição:</label>
+
+                                    </div>
+
+                                    <textarea class="text-area-descricao" name="descricao"
+                                        placeholder="Com esta ponteira..."></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="div-container-2">
+
+                            <div class="div-input">
+
+                                <div class="div-foto">
+                                    <div class="nome-e-dado">
+                                        <label class="label-coisa" for="foto">Foto:</label>
+                                    </div>
+
+                                    <div class="foto" id="foto-preview">
+                                        <i class="fa-solid fa-image"></i>
+                                        <span>Arraste a imagem até aqui ou clique</span>
+                                        <input type="file" id="foto-input" accept="image/*" style="display:none">
+                                        <a class="clique-aqui" href="#" id="clique-procurar">aqui para procurar</a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="container-final">
+
+                                <div class="preco-e-fabricacao">
+
+                                    <div class="div-input">
+
+                                        <div class="div-preco">
+
+                                            <div class="nome-e-dado">
+
+                                                <label class="label-coisa" for="preco">Preço:</label>
+
+                                            </div>
+
+                                            <input class="input-form-preco" type="number" name="preco"
+                                                placeholder="R$: 799,99">
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="divbotoes">
+                                    <button class="btn-enviar" type="submit">Cadastrar</button>
+                                    <a href="produtos.html" class="btn-cancelar">Cancelar</a>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const form = document.getElementById('formEdicaoProduto');
+        const fileInput = document.getElementById('foto-input');
+        const preview = document.getElementById('foto-preview');
+        const cliqueProcurar = document.getElementById('clique-procurar');
+        const BASE = 'http://10.92.3.118:5000';
+
+        cliqueProcurar.addEventListener('click', (e) => {
+            e.preventDefault();
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', () => {
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                preview.innerHTML = `<img src="${e.target.result}" style="max-width: 100%; max-height: 150px;">`;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append('nome', form.nome.value);
+            formData.append('descricao', form.descricao.value);
+            formData.append('preco', form.preco.value);
+            formData.append('acabamento', form.acabamento.value);
+            formData.append('marca', form.marca.value);
+            formData.append('id_vendedor', "1");
+
+            if (fileInput.files[0]) {
+                formData.append('imagem', fileInput.files[0]);
+            }
+
+            try {
+                const res = await fetch(`${BASE}/produto`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    Swal.fire({
+                        title: 'Sucesso!',
+                        text: data.mensagem || 'Produto cadastrado!',
+                        icon: 'success',
+                        confirmButtonColor: '#3085d6'
+                    }).then(() => {
+                        window.location.href = 'produtos.html';
+                    });
+                } else {
+                    Swal.fire({
+                        title: 'Erro!',
+                        text: data.error || 'Não foi possível cadastrar o produto.',
+                        icon: 'error',
+                        confirmButtonColor: '#d33'
+                    });
+                }
+            } catch (err) {
+                console.error(err);
+                Swal.fire({
+                    title: 'Erro!',
+                    text: 'Erro ao conectar com o servidor.',
+                    icon: 'error',
+                    confirmButtonColor: '#d33'
+                });
+            }
+        });
+    });
+</script>
+
+</html>

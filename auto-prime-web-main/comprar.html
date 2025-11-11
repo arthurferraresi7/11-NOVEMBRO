@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Home AutoPrime</title>
+    <script src="assets/js/seguranca.js"></script>
+    <link rel="stylesheet" href="assets/css/comprar.css">
+
+    <style>
+        /* Menu lateral oculto */
+        #sideMenu {
+            position: fixed;
+            /* Fixa na tela */
+            top: 0;
+            right: -250px;
+            /* Inicialmente fora da tela */
+            width: 250px;
+            height: 100%;
+            background-color: #222;
+            color: #f0f0f0;
+            box-shadow: -3px 0 8px rgba(0, 0, 0, 0.6);
+            transition: right 0.3s ease, opacity 0.3s ease;
+            /* Animação */
+            padding: 30px 25px;
+            font-family: 'Poppins', sans-serif;
+            z-index: 1000;
+            opacity: 0;
+            /* Invisível */
+            pointer-events: none;
+            /* Não clicável */
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Menu ativo */
+        #sideMenu.active {
+            right: 0;
+            /* Mostra o menu */
+            opacity: 1;
+            pointer-events: auto;
+            /* Clicável */
+        }
+
+        /* Botão de fechar */
+        #sideMenu .closeBtn {
+            font-size: 28px;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: right;
+            margin-bottom: 40px;
+            color: #f0f0f0;
+            user-select: none;
+            /* Não selecionável */
+            transition: color 0.2s ease;
+        }
+
+        #sideMenu .closeBtn:hover {
+            color: #ff4d4d;
+            /* Muda cor ao passar mouse */
+        }
+
+        /* Lista dentro do menu */
+        #sideMenu ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        #sideMenu ul li {
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        #sideMenu ul li a {
+            color: #f0f0f0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        #sideMenu ul li a:hover {
+            background-color: #444;
+            color: #ff4d4d;
+        }
+
+        /* Cursor pointer no avatar */
+        .avatarheader img {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <img class="logo" src="assets/img/Ariel.png" alt="Logo" />
+        <form onsubmit="event.preventDefault(); listarProdutos();">
+            <input class="input-header" id="buscaInput" type="text" placeholder="Buscar na AutoPrime" />
+            <button class="header-btninput" type="submit" style="padding:8px; border:none; cursor:pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 
+                    1.415-1.414l-3.85-3.85zm-5.242.656a5 
+                    5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                </svg>
+            </button>
+        </form>
+
+        <a class="avatarheader" href="#" id="avatarToggle"><img src="assets/img/login 3.png" alt="Avatar" /></a>
+    </header>
+
+    <main>
+        <section class="compra-1">
+            <div class="imagem">
+                <img id="produto-imagem" src="assets/img/placeholder.png" alt="Produto">
+            </div>
+
+            <div class="compra-2">
+                <div class="descricao">
+                    <h1 id="produto-nome">Carregando...</h1>
+                    <h2 class="preco"><span class="sifrao">R$</span> <span class="dinhero"
+                            id="produto-preco">0,00</span></h2>
+                </div>
+
+                <div class="vendendo">
+                    <p class="vendido-por">Vendido por:</p>
+                    <p id="produto-vendedor">Carregando...</p>
+                </div>
+
+                <div class="categoria">
+                    <p><b>Acabamento:</b> <span id="produto-acabamento">-</span></p>
+
+                    <div class="qtd">
+                        <h3 class="titulo-qtd">Quantidade:</h3>
+                        <div class="quantidade">
+                            <button class="add" type="button"><i class="fa-solid fa-plus"></i></button>
+                            <div class="numero">1</div>
+                            <button class="menos" type="button"><i class="fa-solid fa-minus"></i></button>
+                        </div>
+
+                        <!-- add data-id-produto here or the script will read ?id= from URL -->
+                        <button class="botao-compra" data-id-produto="103"><i class="fa-solid fa-cart-shopping"></i>
+                            Adicionar ao carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="detalhes">
+            <div class="descricao">
+                <hr>
+                <h2 class="descricao-titulo">Descrição</h2>
+                <p id="produto-descricao">Carregando descrição...</p>
+            </div>
+        </section>
+
+        <nav id="sideMenu">
+            <div class="closeBtn" id="menuClose">&times;</div>
+            <ul>
+                <li><a href="#">Minha Conta</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </nav>
+    </main>
+
+    <footer class="center" style="background-color: black;">
+        <img class="logo-footer" src="assets/img/Ariel.png" alt="Logo Footer" />
+        <p class="p-cadastro2">AutoPrime © 2025 - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- MENU LATERAL ---
+            const avatarToggle = document.getElementById('avatarToggle');
+            const sideMenu = document.getElementById('sideMenu');
+            const menuClose = document.getElementById('menuClose');
+
+            avatarToggle?.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                sideMenu.classList.add('active'); 
+            });
+
+            menuClose?.addEventListener('click', () => sideMenu.classList.remove('active'));
+
+            // --- LOGOUT ---
+            const logoutBtn = document.getElementById('logoutBtn');
+            logoutBtn?.addEventListener('click', function (e) {
+                e.preventDefault();
+                localStorage.clear();
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Logout realizado!',
+                        text: 'Você será redirecionado para a página de login.',
+                        confirmButtonText: 'Ok'
+                    }).then(() => window.location.href = 'login.html');
+                } else {
+                    alert('Logout realizado! Redirecionando...');
+                    window.location.href = 'login.html';
+                }
+            });
+        });
+        </script>
+
+
+    <script>
+        // Seleciona elementos do menu lateral
+        const avatarToggle = document.getElementById('avatarToggle');
+        const sideMenu = document.getElementById('sideMenu');
+        const menuClose = document.getElementById('menuClose');
+
+        avatarToggle.addEventListener('click', function (e) {
+            e.preventDefault();
+            sideMenu.classList.add('active');
+        });
+
+        menuClose.addEventListener('click', function () {
+            sideMenu.classList.remove('active');
+        });
+
+        const logoutBtn = document.getElementById('logoutBtn');
+
+        logoutBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Logout realizado!',
+                text: 'Você será redirecionado para a página de login.',
+                confirmButtonText: 'Ok'
+            }).then(() => {
+                window.location.href = 'login.html';
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // helpers
+            function qs(name) { return new URLSearchParams(window.location.search).get(name); }
+            function getEmailCliente() {
+                const possibleKeys = ['email', 'email_cliente', 'usuario_email', 'userEmail'];
+                for (const k of possibleKeys) {
+                    const v = localStorage.getItem(k);
+                    if (v) return v;
+                }
+                return 'cliente@gmail.com';
+            }
+
+            // elementos da página
+            const elNome = document.getElementById('produto-nome');
+            const elPreco = document.getElementById('produto-preco');
+            const elDescricao = document.getElementById('produto-descricao');
+            const elAcabamento = document.getElementById('produto-acabamento');
+            const elImagem = document.getElementById('produto-imagem');
+            const elVendedor = document.getElementById('produto-vendedor');
+            const btnComprar = document.querySelector('.botao-compra');
+            const qtdNumEl = document.querySelector('.quantidade .numero');
+
+            // pega dados da URL (setados pelo index)
+            const params = new URLSearchParams(window.location.search);
+            const produtoFromParams = {
+                id: params.get('id') || '',
+                nome: params.get('nome') || '',
+                descricao: params.get('descricao') || '',
+                preco: params.get('preco') || '',
+                acabamento: params.get('acabamento') || '',
+                marca: params.get('marca') || '',
+                imagem: params.get('imagem') || ''
+            };
+
+            // popula com os params (se houver)
+            if (elNome) elNome.textContent = produtoFromParams.nome || 'Produto';
+            if (elDescricao) elDescricao.textContent = produtoFromParams.descricao || 'Sem descrição';
+            if (elAcabamento) elAcabamento.textContent = produtoFromParams.acabamento || '-';
+            if (elPreco) {
+                let p = produtoFromParams.preco || '0,00';
+                if (!p.includes(',')) p = String(p).replace('.', ',');
+                elPreco.textContent = p;
+            }
+            if (elImagem) {
+                if (produtoFromParams.imagem) {
+                    // se imagem for só filename, monta URL do servidor, senão usa como veio
+                    if (!/^https?:\/\//i.test(produtoFromParams.imagem)) {
+                        elImagem.src = `http://10.92.3.118:5000/static/imagens/${produtoFromParams.imagem}`;
+                    } else {
+                        elImagem.src = produtoFromParams.imagem;
+                    }
+                } else {
+                    // fallback
+                    elImagem.src = 'assets/img/placeholder.png';
+                }
+            }
+
+            // opcional: buscar dados atualizados do servidor por id (descomente se quiser)
+            async function fetchProdutoPorId(id) {
+                if (!id) return;
+                try {
+                    const resp = await fetch(`http://10.92.3.118:5000/produtos/${encodeURIComponent(id)}`);
+                    if (!resp.ok) throw new Error('Produto não encontrado');
+                    const data = await resp.json();
+                    // adapta conforme formato da sua API
+                    const p = data.produto || data || (Array.isArray(data) ? data[0] : null);
+                    if (!p) return;
+                    if (elNome && (p.nome || p.title)) elNome.textContent = p.nome || p.title;
+                    if (elDescricao && (p.descricao || p.description)) elDescricao.textContent = p.descricao || p.description;
+                    if (elAcabamento && (p.acabamento || p.finish)) elAcabamento.textContent = p.acabamento || p.finish;
+                    if (elPreco && (p.preco || p.valor || p.price)) {
+                        let v = p.preco ?? p.valor ?? p.price;
+                        if (typeof v === 'number') v = v.toFixed(2).replace('.', ',');
+                        elPreco.textContent = String(v);
+                    }
+                    if (elImagem && (p.imagem || p.image || p.foto)) {
+                        const img = p.imagem || p.image || p.foto;
+                        elImagem.src = /^https?:\/\//i.test(img) ? img : `http://10.92.3.118:5000/static/imagens/${img}`;
+                    }
+                    if (elVendedor && (p.vendedor || p.vendedor_nome || p.seller)) {
+                        elVendedor.textContent = p.vendedor || p.vendedor_nome || p.seller;
+                    }
+                } catch (err) {
+                    console.warn('Não foi possível buscar produto por id:', err);
+                }
+            }
+
+            // se quiser buscar do servidor, descomente a linha abaixo:
+            // fetchProdutoPorId(produtoFromParams.id);
+
+            // controla quantidade
+            let quantidade = parseInt(qtdNumEl?.textContent) || 1;
+            function atualizaDisplayQtd() { if (qtdNumEl) qtdNumEl.textContent = quantidade; }
+            document.querySelectorAll('.quantidade .add').forEach(btn => btn.addEventListener('click', () => { quantidade++; atualizaDisplayQtd(); }));
+            document.querySelectorAll('.quantidade .menos').forEach(btn => btn.addEventListener('click', () => { if (quantidade > 1) quantidade--; atualizaDisplayQtd(); }));
+
+            // Adicionar ao carrinho - usa o POST do Postman
+            <!-- Substitua o listener antigo por este -->
+            if (btnComprar) {
+                btnComprar.addEventListener('click', async function (e) {
+                    e.preventDefault();
+                    btnComprar.disabled = true;
+                    const originalText = btnComprar.innerHTML;
+                    btnComprar.innerHTML = 'Adicionando...';
+
+                    const emailCliente = getEmailCliente();
+                    const idProduto = produtoFromParams.id || btnComprar.getAttribute('data-id-produto') || 0;
+
+                    const body = {
+                        email_cliente: emailCliente,
+                        id_produto: Number(idProduto),
+                        quantidade: Number(quantidade)
+                    };
+
+                    try {
+                        const resp = await fetch("http://10.92.3.118:5000/carrinho/adicionar", {
+                            method: "POST",
+                            headers: { "Content-Type": "application/json" },
+                            body: JSON.stringify(body),
+                            redirect: 'follow'
+                        });
+
+                        const data = await resp.json();
+
+                        if (resp.ok) {
+                            // garante que qualquer modal anterior seja fechado
+                            try { Swal.close(); } catch (e) { /* ignore */ }
+
+                            // mostra sucesso e aguarda o usuário fechar o modal (await evita overlay preso)
+                            await Swal.fire({
+                                icon: 'success',
+                                title: 'Adicionado ao carrinho',
+                                text: data.mensagem || 'Produto adicionado com sucesso.',
+                                confirmButtonText: 'Ir para o carrinho'
+                            });
+
+                            // redireciona para a página do carrinho (após o usuário fechar o alerta)
+                            window.location.href = 'carrinho.html';
+                            return;
+                        } else {
+                            // mensagem de erro (await também garante que o modal seja exibido corretamente)
+                            await Swal.fire({
+                                icon: 'error',
+                                title: 'Erro ao adicionar',
+                                text: text || `Status ${resp.status}`,
+                                confirmButtonText: 'Ok'
+                            });
+                        }
+                    } catch (err) {
+                        console.error('Erro ao adicionar:', err);
+                        await Swal.fire({
+                            icon: 'error',
+                            title: 'Falha',
+                            text: 'Não foi possível conectar ao servidor.',
+                            confirmButtonText: 'Ok'
+                        });
+                    } finally {
+                        // caso permaneça na página por algum motivo, reabilita o botão
+                        btnComprar.disabled = false;
+                        btnComprar.innerHTML = originalText;
+                    }
+                });
+            }
+        });
+    </script>
+
+    <!-- === FIM DO SCRIPT DE INTEGRAÇÃO === -->
+
+</body>
+
+</html>

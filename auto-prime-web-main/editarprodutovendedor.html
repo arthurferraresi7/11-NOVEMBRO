@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-br" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Produto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/editarproduto.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+
+<body>
+    <header style="background-color: black;">
+        <img class="logo" src="assets/img/Ariel.png" alt="Logo" />
+        <form onsubmit="event.preventDefault(); listarProdutos();">
+            <input class="input-header" id="buscaInput" type="text" placeholder="Buscar na AutoPrime" />
+            <button class="header-btninput" type="submit" style="padding:8px; border:none; cursor:pointer;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="white" viewBox="0 0 16 16">
+                    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 
+                    1.415-1.414l-3.85-3.85zm-5.242.656a5 
+                    5 0 1 1 0-10 5 5 0 0 1 0 10z" />
+                </svg>
+            </button>
+        </form>
+
+        <a class="avatarheader" href="#" id="avatarToggle"><img src="assets/img/login 3.png" alt="Avatar" /></a>
+    </header>
+
+    <section class="banner">
+        <img src="assets/img/PONTEIRAS DE 1.png" alt="">
+    </section>
+
+    <section class="main">
+        <h1>Editar Produto</h1>
+
+
+        <div class="container-edicao">
+
+            <div class="container-formulario">
+
+                <form class="container-login" id="formEdicaoProduto">
+
+                    <div class="div-container">
+
+                        <div class="div-container-1">
+
+                            <div class="div-input">
+
+                                <div class="div-nome">
+
+                                    <div class="nome-e-dado"></div>
+
+                                    <label class="label-coisa" for="nome">Nome do produto:</label>
+
+                                    <input placeholder="Ponteira..." class="input-form" name="nome" type="text"
+                                        required />
+
+                                </div>
+
+                            </div>
+                            <div class="div-input">
+
+                                <div class="div-acabamento">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="acabamento">Acabamento:</label>
+
+                                    </div>
+
+                                    <select class="select-acabamento" name="acabamento">
+                                        <option value="Inox-Polido">Inox Polido</option>
+                                        <option value="Black-Piano">Black Piano</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="div-input">
+
+                                <div class="div-marca">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="marca">Marca:</label>
+
+                                    </div>
+
+                                    <select class="select-marca" name="marca">
+                                        <option value="bmw">BMW</option>
+                                        <option value="byd">BYD</option>
+                                        <option value="chevrolet">Chevrolet</option>
+                                        <option value="citroen">Citroen</option>
+                                        <option value="fiat">FIAT</option>
+                                        <option value="ford">Ford</option>
+                                        <option value="honda">Honda</option>
+                                        <option value="hyundai">Hyundai</option>
+                                        <option value="jeep">Jeep</option>
+                                        <option value="kia">KIA</option>
+                                        <option value="mini">MINI</option>
+                                        <option value="nissan">Nissan</option>
+                                        <option value="peugeot">Peugeot</option>
+                                        <option value="dodge">Dodge Ram</option>
+                                        <option value="toyota">Toyota</option>
+                                        <option value="volkswagen">Volkswagen</option>
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="div-input">
+
+                                <div class="div-descricao">
+
+                                    <div class="nome-e-dado">
+
+                                        <label class="label-coisa" for="descricao">Descrição:</label>
+
+                                    </div>
+
+                                    <textarea class="text-area-descricao" name="descricao"
+                                        placeholder="Com esta ponteira..."></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="div-container-2">
+
+                            <div class="div-input">
+
+                                <div class="div-foto">
+                                    <div class="nome-e-dado">
+                                        <label class="label-coisa" for="foto">Foto:</label>
+                                    </div>
+
+                                    <div class="foto" id="foto-preview">
+                                        <i class="fa-solid fa-image"></i>
+                                        <span>Arraste a imagem até aqui ou clique</span>
+                                        <input type="file" id="foto-input" accept="image/*" style="display:none">
+                                        <a class="clique-aqui" href="#" id="clique-procurar">aqui para procurar</a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="container-final">
+
+                                <div class="preco-e-fabricacao">
+
+                                    <div class="div-input">
+
+                                        <div class="div-preco">
+
+                                            <div class="nome-e-dado">
+
+                                                <label class="label-coisa" for="preco">Preço:</label>
+
+                                            </div>
+
+                                            <input class="input-form-preco" type="number" name="preco"
+                                                placeholder="R$: 799,99">
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="divbotoes">
+                                    <button class="btn-enviar" type="submit">Salvar alterações</button>
+                                    <a href="indexvendedor.html" class="btn-cancelar">Cancelar</a>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+          <footer class="center" style="background-color: black;">
+        <img class="logo-footer" src="assets/img/Ariel.png" alt="Logo Footer" />
+        <p class="p-cadastro2">AutoPrime © 2025 - Todos os direitos reservados</p>
+    </footer>
+</body>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // --- MENU LATERAL ---
+    const avatarToggle = document.getElementById('avatarToggle');
+    const sideMenu = document.getElementById('sideMenu');
+    const menuClose = document.getElementById('menuClose');
+
+    avatarToggle?.addEventListener('click', (e) => { 
+        e.preventDefault(); 
+        sideMenu.classList.add('active'); 
+    });
+
+    menuClose?.addEventListener('click', () => sideMenu.classList.remove('active'));
+
+    // --- LOGOUT ---
+    const logoutBtn = document.getElementById('logoutBtn');
+    logoutBtn?.addEventListener('click', function (e) {
+        e.preventDefault();
+        localStorage.clear();
+        if (typeof Swal !== 'undefined') {
+            Swal.fire({
+                icon: 'success',
+                title: 'Logout realizado!',
+                text: 'Você será redirecionado para a página de login.',
+                confirmButtonText: 'Ok'
+            }).then(() => window.location.href = 'login.html');
+        } else {
+            alert('Logout realizado! Redirecionando...');
+            window.location.href = 'login.html';
+        }
+    });
+});
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const fotoInput = document.getElementById('foto-input');
+        const fotoPreview = document.getElementById('foto-preview');
+        const cliqueProcurar = document.getElementById('clique-procurar');
+        const form = document.getElementById('formEdicaoProduto');
+
+        let selectedFile = null;
+
+        function renderPreview(src) {
+            fotoPreview.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = src;
+            img.style.maxWidth = '100%';
+            img.style.maxHeight = '200px';
+            img.alt = 'Preview da imagem';
+            fotoPreview.appendChild(img);
+        }
+
+        function resetPreviewBoxBorder() {
+            fotoPreview.style.border = '2px dashed #ccc';
+        }
+
+        // Pegar parâmetros da URL e preencher os campos
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        if (!id) {
+            Swal.fire({ icon: "error", title: "Erro", text: "ID do produto não encontrado na URL." });
+            throw new Error("ID ausente na URL");
+        }
+
+        document.querySelector('input[name="nome"]').value = params.get('nome') || '';
+        document.querySelector('textarea[name="descricao"]').value = params.get('descricao') || '';
+        document.querySelector('input[name="preco"]').value = params.get('preco') || '';
+        document.querySelector('select[name="acabamento"]').value = params.get('acabamento') || '';
+        document.querySelector('select[name="marca"]').value = params.get('marca') || '';
+
+        if (params.get('imagem')) {
+            const serverImageName = params.get('imagem');
+            renderPreview(`http://10.92.3.118:5000/static/imagens/${encodeURIComponent(serverImageName)}`);
+        }
+
+        // Clique no texto “aqui para procurar” ou na área de preview
+        cliqueProcurar.addEventListener('click', (e) => {
+            e.preventDefault();
+            fotoInput.click();
+        });
+        fotoPreview.addEventListener('click', () => {
+            fotoInput.click();
+        });
+
+        // Arrastar e soltar imagem
+        fotoPreview.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fotoPreview.style.border = '2px dashed #3085d6';
+        });
+        fotoPreview.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            resetPreviewBoxBorder();
+        });
+        fotoPreview.addEventListener('drop', (e) => {
+            e.preventDefault();
+            resetPreviewBoxBorder();
+            const file = e.dataTransfer.files[0];
+            if (!file || !file.type.startsWith('image/')) {
+                Swal.fire({ icon: 'error', title: 'Arquivo inválido', text: 'Envie uma imagem válida.' });
+                return;
+            }
+            selectedFile = file;
+            renderPreview(URL.createObjectURL(file));
+        });
+
+        // Seleção normal de arquivo
+        fotoInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                Swal.fire({ icon: 'error', title: 'Arquivo inválido', text: 'Selecione um arquivo de imagem.' });
+                fotoInput.value = '';
+                return;
+            }
+            selectedFile = file;
+            renderPreview(URL.createObjectURL(file));
+        });
+
+        // Envio do formulário
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const formData = new FormData();
+            formData.append("nome", form.nome.value);
+            formData.append("descricao", form.descricao.value);
+            formData.append("preco", form.preco.value);
+            formData.append("acabamento", form.acabamento.value);
+            formData.append("marca", form.marca.value);
+
+            if (selectedFile) {
+                formData.append("imagem", selectedFile, selectedFile.name);
+            }
+
+            const token = localStorage.getItem("token");
+            if (!token) {
+                Swal.fire({ icon: "error", title: "Sem Autenticação", text: "Token não encontrado." });
+                return;
+            }
+
+            try {
+                const res = await fetch(`http://10.92.3.118:5000/produto/edit/${id}`, {
+                    method: "PUT",
+                    body: formData,
+                    headers: { "Authorization": "Bearer " + token }
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text();
+                    throw new Error(errText || "Erro ao atualizar produto");
+                }
+
+                Swal.fire({
+                    title: "Produto atualizado!",
+                    icon: "success",
+                    confirmButtonText: "OK"
+                }).then(() => {
+                    window.location.href = "indexvendedor.html";
+                });
+            } catch (err) {
+                Swal.fire({ icon: "error", title: "Erro", text: err.message });
+            }
+        });
+    });
+</script>
+
+
+
+</html>
